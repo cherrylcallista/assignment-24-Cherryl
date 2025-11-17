@@ -1,6 +1,5 @@
 import { NewStudentData, Student } from "@/utils/Types";
 import { Modal, Button, Form, Input, message } from "antd"
-import { useEffect } from "react";
 
 type StudentFormTypes = {
     students: Student[],
@@ -9,10 +8,9 @@ type StudentFormTypes = {
     setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>,
     isSubmitting: boolean,
     setIsSubmitting: React.Dispatch<React.SetStateAction<boolean>>,
-    getStudents: () => Promise<void> 
 }
 
-function StudentForm({ students, setStudents, isModalVisible, setIsModalVisible, isSubmitting, setIsSubmitting, getStudents }: StudentFormTypes) {
+function StudentForm({ students, setStudents, isModalVisible, setIsModalVisible, isSubmitting, setIsSubmitting }: StudentFormTypes) {
     const [ form ] = Form.useForm()
     const [ messageApi, contextHolder ] = message.useMessage();
 
@@ -33,7 +31,7 @@ function StudentForm({ students, setStudents, isModalVisible, setIsModalVisible,
             throw new Error(errorMessage);
         }
         
-        const result: any = await response.json(); 
+        const result = await response.json(); 
         
         if (result.body['is_success']) {
             setStudents([ ...students, result.body.data ])

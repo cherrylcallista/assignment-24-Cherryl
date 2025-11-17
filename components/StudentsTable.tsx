@@ -27,7 +27,7 @@ function StudentsTable() {
                 method: 'GET',
                 headers: {'Content-Type': 'application/json'}
             })
-            const result: any = await response.json()
+            const result = await response.json()
 
             console.log(result)
             if(result.body['is_success']) {
@@ -53,7 +53,7 @@ function StudentsTable() {
 
     useEffect(() => {
         loadStudents();
-    }, []);
+    }, [ loadStudents ]);
 
     return (
         <div className="p-4 md:p-8 bg-gray-50 min-h-screen">
@@ -92,7 +92,6 @@ function StudentsTable() {
                     setIsModalVisible={setIsModalVisible}
                     isSubmitting={isSubmitting}
                     setIsSubmitting={setIsSubmitting}
-                    getStudents={getStudents}
                 />
 
             </div>

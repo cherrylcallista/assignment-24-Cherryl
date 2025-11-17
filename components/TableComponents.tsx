@@ -34,8 +34,7 @@ function TableComponents({ students, loading }: TableComponentsTypes) {
             key: 'major',
             width: '30%',
             render: (major: string) => {
-                let color = major === 'IPA' ? 'green' : major === 'IPS' ? 'volcano' : 'purple';
-                return <Tag color={color}>{major.toUpperCase()}</Tag>;
+                return <Tag color="blue">{major?.toUpperCase() || "NO_MAJOR"}</Tag>;
             },
         },
     ];
